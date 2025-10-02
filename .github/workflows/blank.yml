@@ -1,0 +1,135 @@
+import math
+
+# COMP 163: Assignment 5 - Loop Mastery
+
+# --- CHALLENGE 1: Number Sequence Generator (Collatz Conjecture) ---
+# Purpose: Implement the Collatz Conjecture using a while loop, as the number of iterations
+# is unknown and depends on the starting number.
+
+def collatz_sequence_generator():
+    """
+    Implements the Collatz Conjecture sequence and counts the steps.
+    """
+    # Adjusted title to match expected output format (Removed leading \n to match desired format)
+    print("=== Challenge 1: Collatz Conjecture ===")
+    
+    # Input validation loop to ensure a positive integer is entered
+    while True:
+        try:
+            # Adjusted prompt to match expected output format
+            current_number = int(input("Enter starting number: "))
+            if current_number > 0:
+                break
+            else:
+                # Keep original detailed internal message for better user guidance
+                print("Please enter a positive integer greater than zero.")
+        except ValueError:
+            print("Invalid input. Please enter an integer.")
+
+    step_count = 0
+    
+    # Print the starting number before the loop begins, including the "Sequence: " label
+    print("Sequence: " + str(current_number), end=" ") 
+    
+    # WHILE loop used because the number of steps to reach 1 is UNKNOWN
+    while current_number != 1:
+        if current_number % 2 == 0:
+            # If n is even, divide it by 2
+            current_number = current_number // 2
+        else:
+            # If n is odd, multiply it by 3 and add 1
+            current_number = (current_number * 3) + 1
+            
+        step_count += 1
+        print(current_number, end=" ")
+        
+    print(f"\nSteps: {step_count}")
+
+# --- CHALLENGE 2: Prime Number Checker ---
+# Purpose: Determine if a number is prime using a for loop to test a known range of divisors.
+
+def prime_number_checker():
+    """
+    Checks if a positive integer greater than 1 is a prime number.
+    """
+    # Adjusted title to match expected output format
+    print("\n=== Challenge 2: Prime Number Checker ===")
+    
+    # Input validation loop to ensure a number greater than 1 is entered
+    while True:
+        try:
+            # Adjusted prompt to match expected output format
+            number = int(input("Enter a number: "))
+            if number > 1:
+                break
+            else:
+                # Keep original detailed internal message for better user guidance
+                print("Please enter an integer greater than 1.")
+        except ValueError:
+            print("Invalid input. Please enter an integer.")
+
+    # A flag to track if a divisor is found (default is True, assuming prime)
+    is_prime = True
+    
+    # Only need to test divisors up to the square root of the number for efficiency, 
+    # but the assignment asks to test up to n-1. We will follow the assignment algorithm:
+    limit = number - 1
+    
+    # Simplified print statement to match the expected output
+    print(f"Testing divisors from 2 to {limit}...")
+    
+    # FOR loop used because the range of potential divisors (2 to n-1) is KNOWN
+    for divisor in range(2, number):
+        if number % divisor == 0:
+            # Divisor found, it is not prime
+            print(f"{number} is not prime (divisible by {divisor})")
+            is_prime = False
+            break # Exit the loop immediately once a divisor is found
+            
+    # Check if the loop completed without finding a divisor
+    if is_prime:
+        print(f"{number} is prime!")
+
+# --- CHALLENGE 3: Multiplication Table Grid ---
+# Purpose: Generate a 10x10 multiplication table using nested loops for 2D data representation.
+
+def multiplication_table_grid():
+    """
+    Generates and prints a formatted 10x10 multiplication table.
+    """
+    # Adjusted title to match expected output format
+    print("\n=== Challenge 3: Multiplication Table ===")
+    print("Multiplication Table:")
+
+    # Print Header Row (Column numbers 1-10)
+    # Corrected padding to 5 spaces total ("     ") to align correctly with the two-digit row number (10)
+    print("     ", end="") 
+    for col_header in range(1, 11):
+        # Use a width of 4 for consistent column spacing
+        print(f"{col_header:4}", end="")
+    print() # Newline after header
+
+    # Outer FOR loop for the Row Number (1 to 10)
+    for row in range(1, 11):
+        # Print the current row number first, right-aligned in a field of 2
+        print(f"{row:2}", end="") 
+        
+        # Add a single space after the row number to complete the alignment block
+        print(" ", end="") 
+
+        # Inner FOR loop for the Column Number (1 to 10)
+        for col in range(1, 11):
+            product = row * col
+            # Print the product, ensuring consistent spacing with a field width of 4
+            print(f"{product:4}", end="") 
+        
+        print() # Move to the next line after the inner loop finishes (end of row)
+
+# --- Main Execution ---
+if __name__ == "__main__":
+    collatz_sequence_generator()
+    prime_number_checker()
+    multiplication_table_grid()
+
+    # Adjusted final output to match expected format and removed documentation reminder line
+    print("\n--- Challenges Complete ---")
